@@ -3,8 +3,20 @@ set -e
 
 echo "=== Voice Recommendation System Startup ==="
 
-# Create HuggingFace cache directory structure if it doesn't exist
+# Clean up any stale HuggingFace download locks that might hang container startup
+echo "Checking for stale HuggingFace lock files..."
 CACHE_DIR="/root/.cache/huggingface"
+if [ -d "$CACHE_DIR" ]; then
+    find "$CACHE_DIR" -type f -name "*.lock" -delete 2>/dev/null || true
+    echo "✓ HuggingFace stale lock files cleared"
+fi
+
+# Clean up any Whisper locks
+WHISPER_CACHE="/root/.cache/whisper"
+if [ -d "$WHISPER_CACHE" ]; then
+    find "$WHISPER_CACHE" -type f -name "*.lock" -delete 2>/dev/null || true
+    echo "✓ Whisper stale lock files cleared"
+fi
 MODELS_DIR="$CACHE_DIR/hub/models--ai4bharat--Cadence/snapshots/defe16c64db71b6b4a43f0125d436b57aa806670"
 MODULES_DIR="$CACHE_DIR/modules/transformers_modules/ai4bharat/Cadence/defe16c64db71b6b4a43f0125d436b57aa806670"
 

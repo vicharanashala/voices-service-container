@@ -26,13 +26,9 @@ RUN pip install  --upgrade pip && \
     pip install  -r /requirements.txt
 # Copy application code AFTER installing dependencies
 COPY backend/ /app/backend/
-COPY backend/ /app/backend/
 
-# Create necessary directories
 # Create necessary directories
 RUN mkdir -p /app/backend/uploads /app/backend/logs
-
-
 
 # Copy supervisor configuration
 COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
@@ -42,11 +38,10 @@ COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
 # Expose ports
-# 5020 - Backend API
 EXPOSE 5020
 
-# Health check
-HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
+# Health check (Sync with docker-compose settings)
+HEALTHCHECK --interval=30s --timeout=30s --start-period=600s --retries=5 \
     CMD curl -f http://localhost:5020/health || exit 1
 
 # Run entrypoint script which applies fixes and starts supervisor

@@ -93,6 +93,26 @@ class HybridLanguageDetection:
             detected_lang = max(probs, key=probs.get)
             confidence = probs[detected_lang]
             
+            if detected_lang == 'ur':
+                top_5 = sorted(probs.items(), key=lambda x: x[1], reverse=True)[:5]
+                top_5_langs = [x[0] for x in top_5]
+                has_hi = 'hi' in top_5_langs
+                has_pa = 'pa' in top_5_langs
+                hi_conf = probs.get('hi', 0.0)
+                pa_conf = probs.get('pa', 0.0)
+                
+                if has_hi and has_pa:
+                    detected_lang = 'hi' if hi_conf >= pa_conf else 'pa'
+                elif has_hi:
+                    detected_lang = 'hi'
+                elif has_pa:
+                    detected_lang = 'pa'
+                else:
+                    detected_lang = 'hi'
+                    
+                confidence = probs.get(detected_lang, confidence)
+                logger.info(f"Urdu detected by Whisper, overriding to {detected_lang}")
+            
             logger.debug(f"Whisper detected: {detected_lang} with confidence {confidence:.3f}")
             
             return detected_lang, confidence
@@ -132,6 +152,31 @@ class HybridLanguageDetection:
             
             # Get language code from model config
             detected_lang = self.models['mms_lid_model'].config.id2label[predicted_id]
+            
+            if detected_lang == 'urd':
+                probs_1d = probabilities[0]
+                k = min(5, len(probs_1d))
+                top_k_indices = torch.topk(probs_1d, k).indices
+                top_k_langs = [self.models['mms_lid_model'].config.id2label[idx.item()] for idx in top_k_indices]
+                
+                labels_to_probs = {self.models['mms_lid_model'].config.id2label[i]: probs_1d[i].item() for i in range(len(probs_1d))}
+                
+                has_hin = 'hin' in top_k_langs
+                has_pan = 'pan' in top_k_langs
+                hin_conf = labels_to_probs.get('hin', 0.0)
+                pan_conf = labels_to_probs.get('pan', 0.0)
+                
+                if has_hin and has_pan:
+                    detected_lang = 'hin' if hin_conf >= pan_conf else 'pan'
+                elif has_hin:
+                    detected_lang = 'hin'
+                elif has_pan:
+                    detected_lang = 'pan'
+                else:
+                    detected_lang = 'hin'
+                    
+                confidence = labels_to_probs.get(detected_lang, confidence)
+                logger.info(f"Urdu detected by MMS-LID, overriding to {detected_lang}")
             
             logger.debug(f"MMS-LID detected: {detected_lang} with confidence {confidence:.3f}")
             

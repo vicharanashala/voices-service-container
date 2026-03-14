@@ -412,6 +412,10 @@ async def openai_audio_transcriptions(
     """
 
     start_time = time.time()
+    if language:
+        logger.info(f"Ignoring client-provided language: {language}")
+    language = None
+    logger.info("Using automatic language detection")
 
     
 
