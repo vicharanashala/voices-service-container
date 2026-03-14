@@ -1,0 +1,23 @@
+2026-03-11 08:40:05,520 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2026-03-11 08:40:05,522 INFO RPC interface 'supervisor' initialized
+2026-03-11 08:40:05,522 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-03-11 08:40:05,523 INFO supervisord started with pid 1
+2026-03-11 08:40:06,525 INFO spawned: 'backend' with pid 62
+2026-03-11 08:40:07,527 INFO success: backend entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-03-11 08:49:24,568 WARN received SIGTERM indicating exit request
+2026-03-11 08:49:24,569 INFO waiting for backend to die
+2026-03-11 08:49:27,572 INFO waiting for backend to die
+2026-03-11 08:49:30,575 INFO waiting for backend to die
+2026-03-11 08:49:33,578 INFO waiting for backend to die
+2026-03-11 08:49:41,331 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2026-03-11 08:49:41,333 INFO RPC interface 'supervisor' initialized
+2026-03-11 08:49:41,333 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-03-11 08:49:41,333 INFO supervisord started with pid 1
+2026-03-11 08:49:42,336 INFO spawned: 'backend' with pid 64
+2026-03-11 08:49:43,337 INFO success: backend entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-03-11 08:58:15,215 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2026-03-11 08:58:15,217 INFO RPC interface 'supervisor' initialized
+2026-03-11 08:58:15,217 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-03-11 08:58:15,217 INFO supervisord started with pid 1
+2026-03-11 08:58:16,219 INFO spawned: 'backend' with pid 63
+2026-03-11 08:58:17,220 INFO success: backend entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)

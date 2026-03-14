@@ -36990,3 +36990,24 @@ The attention mask is not set and cannot be inferred from input because pad toke
 	It will be removed in librosa version 1.0.
   y, sr_native = __audioread_load(path, offset, duration, dtype)
 2026-01-07 13:23:54,221 - root - INFO - Applying punctuation for Punjabi
+2026-03-11 14:10:09,350 - root - INFO - ✅ Logging is working with IST timezone
+INFO:     Started server process [62]
+INFO:     Waiting for application startup.
+2026-03-11 14:10:09,354 - root - INFO - FastAPI startup: Initializing services...
+2026-03-11 14:10:09,354 - root - INFO - Initializing MMS-LID language detection models...
+2026-03-11 14:10:09,446 - services.mms_lid_language_detection - INFO - Loading Facebook MMS-LID 126 model...
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:01<00:00,  1.40s/it]Fetching 1 files: 100%|██████████| 1/1 [00:01<00:00,  1.40s/it]
+2026-03-11 14:19:45,235 - root - INFO - ✅ Logging is working with IST timezone
+INFO:     Started server process [64]
+INFO:     Waiting for application startup.
+2026-03-11 14:19:45,240 - root - INFO - FastAPI startup: Initializing services...
+2026-03-11 14:19:45,240 - root - INFO - Initializing MMS-LID language detection models...
+2026-03-11 14:19:45,338 - services.mms_lid_language_detection - INFO - Loading Facebook MMS-LID 126 model...
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:01<00:00,  1.32s/it]Fetching 1 files: 100%|██████████| 1/1 [00:01<00:00,  1.32s/it]
+2026-03-11 14:28:19,046 - root - INFO - ✅ Logging is working with IST timezone
+INFO:     Started server process [63]
+INFO:     Waiting for application startup.
+2026-03-11 14:28:19,050 - root - INFO - FastAPI startup: Initializing services...
+2026-03-11 14:28:19,050 - root - INFO - Initializing MMS-LID language detection models...
+2026-03-11 14:28:19,139 - services.mms_lid_language_detection - INFO - Loading Facebook MMS-LID 126 model...
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:00<00:00,  1.21it/s]Fetching 1 files: 100%|██████████| 1/1 [00:00<00:00,  1.21it/s]
